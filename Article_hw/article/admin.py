@@ -2,7 +2,7 @@ from django.http import HttpResponse
 from django.contrib import admin
 from .models import Tag, Article
 import csv
-from django.http import HTT
+
 
 @admin.register(Tag)
 class TagAdmin(admin.ModelAdmin):
@@ -16,14 +16,14 @@ class ArticleAdmin(admin.ModelAdmin):
     list_editable = ['is_featured']
     filter_horizontal = ['tags']
     readonly_fields = ['views', 'likes']
-    actions = ['featured', 'zero_views']
+    actions = ['featured', 'reset_views', 'export_articles']
 
 @admin.action(descrioption='Масове позначення статей як featured')
 def featured(self, request, queryset):
     queryset.update(is_featured=True)
 
 @admin.action(description='кидання лічильника переглядів')
-def zero_views(self, request, queryset):
+def reset_views(self, request, queryset):
     queryset.update(views=0)
 
 @admin.action(description='Експорт обраних статей')
