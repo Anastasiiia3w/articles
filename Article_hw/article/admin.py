@@ -22,7 +22,7 @@ class ArticleAdmin(admin.ModelAdmin):
 def featured(self, request, queryset):
     queryset.update(is_featured=True)
 
-@admin.action(description='кидання лічильника переглядів')
+@admin.action(description='скидання лічильника переглядів')
 def reset_views(self, request, queryset):
     queryset.update(views=0)
 
